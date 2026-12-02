@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#116b45">
+<title>مساعدك المصرفي</title>
+<style>
+:root{--green:#116b45;--green2:#19865a;--gold:#c69b43;--ink:#17251f;--muted:#718078;--bg:#f4f7f5;--line:#e4ebe6;--white:#fff;--red:#c44747;--amber:#b77a18}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:480px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:86px}
+header{background:linear-gradient(135deg,#0d5638,#168052);color:white;padding:22px 18px 26px;border-radius:0 0 26px 26px;box-shadow:0 8px 22px #0d563822}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:24px;border:1px solid #ffffff35}
+.brand strong{display:block;font-size:17px}.brand small{opacity:.82;font-size:11px}.header-tag{font-size:11px;border:1px solid #ffffff55;padding:5px 9px;border-radius:20px}
+.welcome{margin-top:22px}.welcome h1{font-size:22px;margin:0 0 4px}.welcome p{font-size:13px;margin:0;color:#e0f1e8}
+main{padding:16px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #153b2510}
+.status-card{display:flex;align-items:center;gap:12px}.status-icon{width:46px;height:46px;border-radius:15px;background:#e9f6ef;color:var(--green);display:grid;place-items:center;font-size:23px;flex-shrink:0}.status-info{flex:1}.status-info b{display:block;font-size:14px}.status-info small{color:var(--muted);font-size:11px}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:bold;background:#fff4df;color:var(--amber)}.pill.ok{background:#e7f6ed;color:var(--green)}.pill.bad{background:#fdecec;color:var(--red)}
+.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:#fff;font-weight:bold;font-size:13px}.btn.secondary{background:#edf5f0;color:var(--green)}.btn.outline{background:white;border:1px solid var(--line);color:var(--green)}.btn.full{width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:15px 12px;text-align:right;min-height:112px}.tile .ico{font-size:23px}.tile b{display:block;font-size:13px;margin-top:7px}.tile small{font-size:10px;color:var(--muted)}
+.notice{background:#fff8e9;border:1px solid #f0dfb8;color:#76541a;border-radius:14px;padding:12px;font-size:11px;margin:12px 0}
+.row{display:flex;gap:9px;align-items:center;justify-content:space-between}.muted{color:var(--muted);font-size:11px}
+.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fbfdfb;outline:none;margin:6px 0 12px}.field:focus{border-color:var(--green)}
+label{font-size:12px;font-weight:bold}
+.tab{display:none}.tab.active{display:block}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#7c8981;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px}nav button span{font-size:19px}nav button.active{color:var(--green);font-weight:bold}
+.faq{border-bottom:1px solid var(--line);padding:11px 0}.faq:last-child{border:0}.faq summary{font-size:13px;font-weight:bold;cursor:pointer}.faq p{font-size:12px;color:#56645c;margin:8px 0 2px}
+.link-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.link-row a{color:var(--green);font-size:12px;text-decoration:none;font-weight:bold}
+footer{text-align:center;color:#87938c;font-size:10px;padding:10px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#183b2b;color:#fff;padding:10px 15px;border-radius:12px;font-size:12px;display:none;z-index:10;max-width:90%;text-align:center}
+@media(min-width:481px){body{padding:18px 0}.app{border-radius:24px;overflow:hidden;box-shadow:0 8px 35px #173c2518}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">🏦</div><div><strong>مساعدك المصرفي</strong><small>خطوة بخطوة.. حسابك أسهل</small></div></div>
+  <div class="header-tag">دليل مستقل</div>
+ </div>
+ <div class="welcome"><h1>أهلاً بيك 👋</h1><p>مساعدك لفهم الخدمات المصرفية الرقمية في السودان.</p></div>
+</header>
+<main>
+<section id="home" class="tab active">
+ <div class="section-title"><h2>الخدمات الرئيسية</h2><span>اختار الخدمة البتحتاجها</span></div>
+ <div class="grid">
+  <button class="tile" onclick="showTab('links')"><div class="ico">🔗</div><b>فحص روابط الحسابات</b><small>تابع حالة الروابط الرسمية</small></button>
+  <button class="tile" onclick="showTab('guide')"><div class="ico">📝</div><b>فتح حساب أونلاين</b><small>خطوات ومتطلبات التقديم</small></button>
+  <button class="tile" onclick="showTab('bankak')"><div class="ico">📱</div><b>حل مشاكل بنكك</b><small>إرشادات للمشاكل الشائعة</small></button>
+  <button class="tile" onclick="showTab('report')"><div class="ico">📣</div><b>أبلغ عن مشكلة</b><small>شاركنا المشكلة البتواجهك</small></button>
+ </div>
+ <div class="section-title"><h2>حالة الروابط</h2><span>بيانات توضيحية حالياً</span></div>
+ <div class="card status-card">
+  <div class="status-icon">🌐</div><div class="status-info"><b>رابط فتح الحساب</b><small>لم يتم ربط خدمة الفحص المباشر بعد</small></div><span class="pill">غير مفحوص</span>
+ </div>
+ <div class="notice">⚠️ حالة الرابط هنا غير مؤكدة. لن نعرضه على أنه يعمل أو متوقف إلا بعد ربط فاحص حقيقي بالخادم.</div>
+ <div class="card">
+  <div class="row"><b style="font-size:14px">محتاج مساعدة؟</b><span>💬</span></div>
+  <p class="muted">اكتب المشكلة أو اختار القسم المناسب، وحنضيف حلول أكتر في التحديثات القادمة.</p>
+  <button class="btn full" onclick="showTab('bankak')">استعرض حلول بنكك</button>
+ </div>
+</section>
+
+<section id="links" class="tab">
+ <div class="section-title"><h2>فحص روابط فتح الحسابات</h2><span>متابعة الحالة</span></div>
+ <div class="card">
+  <b>بنك الخرطوم – فتح الحساب</b>
+  <p class="muted">الرابط الرسمي يجب التأكد منه من موقع البنك قبل استخدامه.</p>
+  <div class="row"><span class="pill">الحالة: غير مفحوص</span><span class="muted">لا يوجد فحص حي</span></div>
+  <a class="btn secondary full" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://bankofkhartoum.com/" target="_blank" rel="noopener">زيارة الموقع الرسمي للبنك</a>
+ </div>
+ <div class="notice">الفحص الحقيقي يحتاج خادماً خارج التطبيق؛ لأن بعض المواقع تمنع الفحص المباشر من داخل الهاتف. كذلك استجابة الصفحة لا تثبت أن التسجيل مفتوح.</div>
+ <div class="card">
+  <b>كيف حنعرض النتيجة؟</b>
+  <p class="muted">🟢 الموقع يستجيب — 🟠 تعذّر التأكد — 🔴 الموقع لا يستجيب. وسنوضح دائماً وقت آخر فحص ومصدر الرابط.</p>
+ </div>
+</section>
+
+<section id="guide" class="tab">
+ <div class="section-title"><h2>دليل فتح الحساب أونلاين</h2><span>إرشادات عامة</span></div>
+ <div class="card">
+  <b>قبل ما تبدأ</b>
+  <ul class="muted"><li>تأكد من استخدام الموقع أو التطبيق الرسمي للبنك.</li><li>جهّز مستند إثبات الهوية المطلوب حسب تعليمات البنك.</li><li>استخدم رقم هاتف وبريد إلكتروني صحيحين إذا طُلبا.</li><li>تأكد من وضوح الصور والبيانات قبل الإرسال.</li></ul>
+ </div>
+ <div class="card">
+  <b>خطوات عامة للتقديم</b>
+  <ol class="muted"><li>افتح رابط البنك الرسمي.</li><li>اقرأ شروط ومتطلبات فتح الحساب.</li><li>أدخل البيانات كما تظهر في مستنداتك.</li><li>أكمل التحقق المطلوب من البنك.</li><li>احتفظ برقم الطلب لمتابعته عبر القنوات الرسمية.</li></ol>
+ </div>
+ <div class="notice">المتطلبات والخطوات قد تتغير. هذا دليل عام وليس بديلاً عن تعليمات البنك الرسمية.</div>
+</section>
+
+<section id="bankak" class="tab">
+ <div class="section-title"><h2>حل مشاكل بنكك</h2><span>إرشادات أولية</span></div>
+ <div class="card">
+  <details class="faq"><summary>التطبيق ما بفتح أو بقفل فجأة</summary><p>تأكد من اتصال الإنترنت، وأعد تشغيل الهاتف. حدّث التطبيق من المصدر الرسمي، وتأكد من توفر مساحة كافية. لا تحذف بيانات التطبيق قبل التأكد من أنك قادر على تسجيل الدخول مجدداً.</p></details>
+  <details class="faq"><summary>رسالة خطأ في الاتصال</summary><p>جرّب شبكة إنترنت مختلفة، وأوقف تشغيل VPN إن كنت تستخدمه، ثم أعد المحاولة لاحقاً. قد يكون العطل من الخدمة نفسها.</p></details>
+  <details class="faq"><summary>نسيت كلمة المرور أو الرقم السري</summary><p>استخدم خيار الاستعادة داخل التطبيق أو تواصل مع البنك عبر قنواته الرسمية. لا ترسل كلمة المرور أو رمز التحقق لأي شخص.</p></details>
+  <details class="faq"><summary>رمز التحقق ما وصلني</summary><p>تأكد من صحة رقم الهاتف وتوفر الشبكة، وانتظر قليلاً قبل طلب رمز جديد. لا تشارك الرمز مع أي جهة.</p></details>
+  <details class="faq"><summary>التحويل أو العملية معلّقة</summary><p>لا تكرر العملية مباشرة. احتفظ برقم المرجع إن ظهر، وتحقق من سجل العمليات وتواصل مع البنك عبر قنواته الرسمية.</p></details>
+ </div>
+ <div class="notice">هذه إرشادات عامة. لا نطلب بيانات الدخول ولا نستطيع الاطلاع على حسابك أو تنفيذ عمليات نيابة عنك.</div>
+</section>
+
+<section id="report" class="tab">
+ <div class="section-title"><h2>أبلغ عن مشكلة</h2><span>ساعدنا نحسّن الدليل</span></div>
+ <div class="card">
+  <label for="type">نوع المشكلة</label>
+  <select id="type" class="field"><option>رابط فتح الحساب</option><option>تطبيق بنكك</option><option>رسالة خطأ</option><option>مشكلة أخرى</option></select>
+  <label for="details">اشرح المشكلة بدون معلومات سرية</label>
+  <textarea id="details" class="field" rows="4" placeholder="اكتب رسالة الخطأ أو وصف المشكلة..."></textarea>
+  <button class="btn full" onclick="saveReport()">حفظ البلاغ على هذا الجهاز</button>
+  <p class="muted">النسخة الحالية تحفظ البلاغ محلياً على جهازك فقط، ولا ترسله للإدارة بعد.</p>
+ </div>
+ <div class="card"><b>تنبيه أمان مهم</b><p class="muted">ممنوع كتابة رقم البطاقة أو الحساب الكامل أو كلمة المرور أو الرقم السري أو رمز OTP في البلاغ.</p></div>
+</section>
+
+<section id="about" class="tab">
+ <div class="section-title"><h2>عن التطبيق</h2></div>
+ <div class="card" style="text-align:center;padding:25px 16px"><div style="font-size:42px">🏦</div><h2 style="color:var(--green);margin:5px">مساعدك المصرفي</h2><b style="color:var(--gold)">خطوة بخطوة.. حسابك أسهل</b><p class="muted">دليل مستقل لمساعدة المستخدمين في فهم الخدمات المصرفية الرقمية في السودان.</p></div>
+ <div class="card"><b>إعداد وتطوير</b><p class="muted">الصديق ود أبوضلع</p><b>إخلاء مسؤولية</b><p class="muted">هذا التطبيق غير تابع لأي بنك، ولا يمثل جهة مصرفية رسمية. الروابط والمعلومات يجب مراجعتها من مصادر البنوك الرسمية.</p></div>
+</section>
+</main>
+<footer>مساعدك المصرفي © 2026 · نسخة تأسيسية أولى</footer>
+<nav>
+ <button class="active" data-tab="home" onclick="showTab('home')"><span>⌂</span>الرئيسية</button>
+ <button data-tab="links" onclick="showTab('links')"><span>🔗</span>الروابط</button>
+ <button data-tab="guide" onclick="showTab('guide')"><span>📖</span>فتح حساب</button>
+ <button data-tab="bankak" onclick="showTab('bankak')"><span>📱</span>بنكك</button>
+ <button data-tab="about" onclick="showTab('about')"><span>☰</span>المزيد</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function showTab(id){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function saveReport(){
+ const type=document.getElementById('type').value;
+ const details=document.getElementById('details').value.trim();
+ if(!details){toast('اكتب وصف المشكلة أولاً');return}
+ const reports=JSON.parse(localStorage.getItem('masrafi_reports')||'[]');
+ reports.push({type,details,date:new Date().toISOString()});
+ localStorage.setItem('masrafi_reports',JSON.stringify(reports));
+ document.getElementById('details').value='';
+ toast('تم حفظ البلاغ على جهازك في هذه النسخة التجريبية');
+}
+</script>
+</body>
+</html>
